@@ -1,0 +1,25 @@
+#!/bin/sh
+
+# PROVIDE: pi_display
+# REQUIRE: NETWORKING LOGIN
+# KEYWORD: shutdown
+
+. /etc/rc.subr
+
+name="pi_display"
+rcvar="pi_display_enable"
+
+load_rc_config $name
+
+: ${pi_display_enable:="NO"}
+: ${pi_display_interface:="genet0"}
+: ${pi_display_expected_jails:=""}
+
+export PI_DISPLAY_EXPECTED_JAILS="${pi_display_expected_jails}"
+
+pidfile="/var/run/${name}.pid"
+command="/usr/sbin/daemon"
+procname="/usr/local/sbin/pi-display"
+command_args="-f -p ${pidfile} ${procname} ${pi_display_interface}"
+
+run_rc_command "$1"
